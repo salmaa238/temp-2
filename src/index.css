@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: #0a0a0a;
+    color: #f5f1e8;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  html[dir='rtl'] {
+    font-family: 'Tajawal', system-ui, sans-serif;
+  }
+  html[dir='rtl'] h1, html[dir='rtl'] h2, html[dir='rtl'] h3,
+  html[dir='rtl'] .font-display {
+    font-family: 'Tajawal', system-ui, sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+  @media (display-mode: standalone) {
+    body { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    input, textarea { user-select: text; -webkit-user-select: text; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-widest2 transition focus:outline-none;
+  }
+  .btn-gold {
+    @apply btn bg-gold-400 text-coal-900 hover:bg-gold-300;
+  }
+  .btn-outline-gold {
+    @apply btn border border-gold-400/60 text-gold-300 hover:bg-gold-400 hover:text-coal-900;
+  }
+  .btn-ghost {
+    @apply btn text-cream-100 hover:text-gold-300;
+  }
+  .btn-dark {
+    @apply btn bg-coal-700 text-cream-100 hover:bg-coal-500;
+  }
+  .card {
+    @apply border border-coal-700 bg-coal-800/60 backdrop-blur;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-gold-400/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest2 text-gold-300;
+  }
+  .input {
+    @apply w-full bg-coal-800 border border-coal-700 px-4 py-3 text-sm text-cream-100 placeholder:text-cream-500 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/40;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-widest2 text-cream-500;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-medium text-cream-100;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-widest2 text-gold-400;
+  }
+  .hairline {
+    @apply h-px w-12 bg-gold-400;
+  }
+  .gold-divider {
+    @apply flex items-center gap-3 text-gold-400;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: '';
+    @apply h-px flex-1 bg-gold-400/30;
+  }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; }
+::-webkit-scrollbar-thumb:hover { background: #d4a85f; }
+::selection { background: rgba(212,168,95,0.35); color: #fff; }
+
+/* dotted gold separator used in editorial layouts */
+.dot-row {
+  background-image: radial-gradient(circle, rgba(212,168,95,0.5) 1px, transparent 1px);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
